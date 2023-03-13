@@ -73,6 +73,7 @@ JWT_PUBLIC_KEY_PATH=./jwt/jwtRS256.key.pub
 # LOG
 LOG_FORMAT=combined
 LOG_DIR=../logs
+~~~
 
 # 9. Start
 ~~~bash
