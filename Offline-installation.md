@@ -39,6 +39,7 @@ tar xvf centos-7-sclab-mysql-connector.tar
 
 # 8. create .env.production.local
 ~~~bash
+$ cd sclab-mysql-connector
 $ vi .env.production.local
 
 # MySQL Connection
@@ -75,17 +76,25 @@ LOG_FORMAT=combined
 LOG_DIR=../logs
 ~~~
 
-# 9. Start
+# 9. create JWT key file for API
+~~~bash
+$ mkdir jwt
+$ ssh-keygen -t rsa -b 4096 -m PEM -f ./jwt/jwtRS256.key
+# empty passphrase - just press enter
+$ openssl rsa -in ./jwt/jwtRS256.key -pubout -outform PEM -out ./jwt/jwtRS256.key.pub
+~~~
+
+# 10. Start
 ~~~bash
 ./node_modules/.bin/pm2 start ecosystem.config.js --only prod
 ~~~
 
-# 10. Stop
+# 11. Stop
 ~~~bash
 ./node_modules/.bin/pm2 stop 0
 ~~~
 
-# 11. logs
+# 12. logs
 ~~~bash
 ./node_modules/.bin/pm2 logs
 ~~~
