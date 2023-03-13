@@ -30,6 +30,7 @@ $ npm -v
 ~~~
 
 # 6. download centos-7-sclab-mysql-connector.tar
+https://github.com/sclab-io/sclab-mysql-connector/releases/tag/sclab-mysql-connector-0.0.1
 
 # 7. upload and extarct-file
 ~~~bash
