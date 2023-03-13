@@ -36,20 +36,56 @@ $ npm -v
 tar xvf centos-7-sclab-mysql-connector.tar
 ~~~
 
-# 8. update .env file
+# 8. create .env.production.local
 ~~~bash
-$ vi .env
+$ vi .env.production.local
 
-INTERVAL_MS=1000
-APM_MQTT_TOPIC=topic
-APM_MQTT_HOST=host
-APM_MQTT_CLIENT_ID=clientid
-APM_MQTT_ID=id
-APM_MQTT_PASSWORD=password
-# FILE_SYSTEM=/dev/disk2s2,/dev/disk1s3
-~~~
+# MySQL Connection
+MYSQL_HOST=host
+MYSQL_USER=user
+MYSQL_PASSWORD=password
+MYSQL_DATABASE=databaseName
+MYSQL_POOL_SIZE=5
+
+# SCLAB IoT
+# MQTT_TOPIC=yourtopic/
+# MQTT_HOST=yourhost
+# MQTT_CLIENT_ID=your-client-id/1
+# MQTT_ID=your-id
+# MQTT_PASSWORD=your-password
+
+# QUERY_#=mqtt;query;topic;interval ms
+# QUERY_#=api;query;endPoint
+QUERY_1=api;SELECT ROUND( RAND() * 100 ) AS value, NOW() AS datetime;/api/1
+QUERY_2=api;SELECT ROUND( RAND() * 1000 ) AS value, NOW() AS datetime;/api/2
+# QUERY_3=mqtt;SELECT ROUND( RAND() * 100 ) AS value, NOW() AS datetime;test0;1000
+# QUERY_4=mqtt;SELECT ROUND( RAND() * 1000 ) AS value, NOW() AS datetime;test1;5000
+
+# PORT
+PORT=3000
+
+# TOKEN
+SECRET_KEY=secretKey
+JWT_PRIVATE_KEY_PATH=./jwt/jwtRS256.key
+JWT_PUBLIC_KEY_PATH=./jwt/jwtRS256.key.pub
+
+# LOG
+LOG_FORMAT=combined
+LOG_DIR=../logs
 
 # 9. Start
 ~~~bash
-./run.sh
+./node_modules/.bin/pm2 start ecosystem.config.js --only prod
 ~~~
+
+# 10. Stop
+~~~bash
+./node_modules/.bin/pm2 stop 0
+~~~
+
+# 11. logs
+~~~bash
+./node_modules/.bin/pm2 logs
+~~~
+
+
