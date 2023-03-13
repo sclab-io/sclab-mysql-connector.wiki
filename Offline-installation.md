@@ -1,6 +1,3 @@
-Offline installation
-=====================
-
 # 1. download nodejs
 https://nodejs.org/dist/v16.14.0/node-v16.14.0-linux-x64.tar.xz
 
